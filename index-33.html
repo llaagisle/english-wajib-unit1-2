@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eaf0">
+<title>English Learning Book | Units 1 & 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--ink:#343344;--muted:#77758a;--pink:#e9a9bd;--rose:#f7dce5;--lav:#dcd5f3;--blue:#d8eaf3;--cream:#fffaf5;--green:#dcebdc;--line:#eee5e8;--shadow:0 12px 32px #66506b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fcf8f7;color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}
+header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fffaf5d9;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.4px}.logo span{color:#c47e9b}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.tab{border:0;background:transparent;padding:9px 14px;border-radius:20px;color:var(--muted);font:600 13px 'DM Sans';cursor:pointer;transition:.25s}nav button:hover,nav button.active,.tab.active{background:var(--rose);color:#8d4d68}
+main{max-width:1120px;margin:auto;padding:28px 22px 70px}
+.hero{background:linear-gradient(125deg,#f7dce5,#e6e0f8 55%,#dcecf3);border-radius:30px;padding:52px 6%;position:relative;overflow:hidden;box-shadow:var(--shadow);animation:rise .8s ease}
+.hero:after{content:"✿";position:absolute;font-size:180px;color:#ffffff70;right:5%;top:0;transform:rotate(15deg)}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;color:#96647a}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}h1{font-size:clamp(38px,6vw,64px);max-width:650px;margin:12px 0}h2{font-size:32px;margin:0 0 12px}h3{font-size:21px;margin:0 0 10px}
+.hero p{max-width:600px;color:#5f5b70}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{background:#ffffffa8;padding:8px 14px;border-radius:18px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;background:#9f6680;color:white;padding:12px 19px;border-radius:24px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #9f668044}.btn.secondary{background:#fff;color:#80576d}
+.section{margin-top:46px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow);transition:.25s}.card:hover{transform:translateY(-4px)}.card p{margin:8px 0;color:#666477}.icon{font-size:27px;margin-bottom:8px}.unit-banner{padding:26px;border-radius:24px;background:linear-gradient(120deg,#f9e2e9,#f0eafb);display:flex;justify-content:space-between;align-items:center;gap:15px}.unit-banner.blue{background:linear-gradient(120deg,#e0eff5,#e7e3f6)}.unit-banner .number{font:800 48px 'Playfair Display';color:#b77c96;opacity:.8}
+.content-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.tab{background:white;border:1px solid var(--line)}
+.formula{background:#fff8fb;border-left:4px solid var(--pink);padding:12px 15px;border-radius:10px;margin:10px 0;font-size:14px}.formula b{color:#8d4d68}.example{padding:9px 12px;background:#fbf9ff;border-radius:10px;margin:7px 0;font-size:14px}.example em{color:#8b6280}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:#8d4d68;background:#fff8fb}
+.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.word{background:#fffafd;border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:14px}.word b{display:block;color:#8d4d68}.word small{color:var(--muted)}
+.note{background:#fff5df;border-radius:15px;padding:14px 17px;color:#776443;font-size:13px;margin-top:14px}
+.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}.quiz-question p{font-weight:700;margin:0 0 10px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.options label{background:#fbf8fb;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14px}.options label:hover{background:#f8e9ef}.feedback{font-size:13px;margin-top:7px;font-weight:700}.correct{color:#39805b}.wrong{color:#b45a69}
+footer{text-align:center;color:var(--muted);padding:28px 15px;border-top:1px solid var(--line);font-size:13px}
+.hidden{display:none!important}.muted{color:var(--muted)}.progress{height:8px;background:#f0e9ed;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d998b2,#aaa0d9);transition:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column;padding:13px 5%}nav{width:100%}nav button{padding:8px 11px}.grid{grid-template-columns:1fr}.hero{padding:35px 25px}.hero:after{font-size:110px;right:-10px;top:30px}.unit-banner{padding:20px}.vocab{grid-template-columns:1fr}.options{grid-template-columns:1fr}main{padding:20px 15px 50px}.section-head{display:block}.section-head p{margin-top:5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✿ ENGLISH <span>LEARNING BOOK</span></div>
+ <nav>
+  <button class="active" data-target="home">Home</button>
+  <button data-target="unit1">Unit 1</button>
+  <button data-target="unit2">Unit 2</button>
+  <button data-target="skills">Listening & Reading</button>
+  <button data-target="grammar-review">Tenses</button>
+  <button data-target="quiz">Quiz</button>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="eyebrow">Bahasa Inggris Wajib · Digital Study Guide</div>
+ <h1>Learn English, one unit at a time.</h1>
+ <p>A friendly and interactive study guide for textbook Unit 1 and Unit 2. Explore the themes, review grammar, build vocabulary, and test what you have learned.</p>
+ <div class="meta"><span class="pill">📚 Class: X / X.4</span><span class="pill">👩‍🎓 Student: Anggita Nur Ardinan Putri</span><span class="pill">🌷 Individual Project</span></div>
+ <div class="actions"><button class="btn" onclick="go('unit1')">Start learning →</button><button class="btn secondary" onclick="go('quiz')">Take the quiz ✨</button></div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="eyebrow">Your learning journey</div><h2>Explore the units</h2></div><p>Choose a unit to begin.</p></div>
+ <div class="grid">
+  <article class="card" onclick="go('unit1')" style="cursor:pointer"><div class="icon">🧭</div><h3>Unit 1 · Big Decisions</h3><p>Think about life after school, future plans, choices, and changes.</p><span class="eyebrow">Future plans · Present tenses</span></article>
+  <article class="card" onclick="go('unit2')" style="cursor:pointer"><div class="icon">📜</div><h3>Unit 2 · A Hard Life</h3><p>Explore difficult experiences in history and learn how to tell past events.</p><span class="eyebrow">Past events · Narrative tenses</span></article>
+ </div>
+</section>
+
+<section class="section" id="unit1">
+ <div class="unit-banner"><div><div class="eyebrow">Textbook · Unit 01</div><h2>Big Decisions 🧭</h2><p>Making choices and talking about plans for the future.</p></div><div class="number">01</div></div>
+ <div class="content-tabs"><button class="tab active" onclick="showTab('u1','overview',this)">Overview</button><button class="tab" onclick="showTab('u1','grammar',this)">Grammar</button><button class="tab" onclick="showTab('u1','vocab',this)">Vocabulary</button></div>
+ <div id="u1-overview" class="tab-panel">
+  <div class="grid">
+   <div class="card"><div class="icon">🎯</div><h3>Topic & theme</h3><p>Big decisions are important choices that can influence our future, especially after finishing school. People may decide to travel, continue studying, start a business, find a job, or volunteer.</p></div>
+   <div class="card"><div class="icon">📖</div><h3>Reading focus</h3><p>The unit opening page asks learners to discuss pictures and read a blog post with comments from John, Amy, and Mark about plans after school. The focus is understanding people's choices and reasons.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Useful speaking prompts</h3><div class="example">“What would you like to do when you finish school?”</div><div class="example">“I'd like to go to university because I want to continue my studies.”</div><div class="example">“I’m thinking about taking a gap year.”</div></div>
+ </div>
+ <div id="u1-grammar" class="tab-panel hidden">
+  <div class="card"><h3>Grammar focus: Present tenses for future meaning</h3><p>The unit objective on the textbook page mentions a review of present tenses. Present forms can refer to the future when we talk about arrangements and fixed schedules.</p>
+   <h3>1. Present continuous — personal arrangements</h3>
+   <div class="formula"><b>(+) S + am/is/are + V-ing + future time</b></div><div class="formula"><b>(−) S + am/is/are + not + V-ing + future time</b></div><div class="formula"><b>(?) Am/Is/Are + S + V-ing + future time?</b></div>
+   <div class="example">✓ I <em>am meeting</em> my career adviser tomorrow.</div><div class="example">✓ She <em>isn't travelling</em> next week.</div><div class="example">✓ <em>Are</em> they <em>starting</em> college in July?</div>
+   <h3 style="margin-top:22px">2. Simple present — timetables and schedules</h3>
+   <div class="formula"><b>(+) S + V1(s/es) + schedule time</b></div><div class="formula"><b>(−) S + do/does + not + V1</b></div><div class="formula"><b>(?) Do/Does + S + V1?</b></div>
+   <div class="example">✓ The course <em>starts</em> on Monday.</div><div class="example">✓ The train <em>doesn't leave</em> at 8 a.m.</div><div class="example">✓ <em>Does</em> the new semester <em>begin</em> next week?</div>
+   <p><b>Common time markers:</b> tomorrow, next week, next month, on Monday, at 8 a.m., in July.</p>
+   <div class="note">Remember: use the present continuous for an arrangement that has been planned. Use the simple present for an official timetable or fixed schedule. These are grammar explanations based on the unit's stated present-tense review objective.</div>
+  </div>
+ </div>
+ <div id="u1-vocab" class="tab-panel hidden">
+  <div class="card"><h3>Key vocabulary · Decisions & life plans</h3><p>Words connected with the choices shown and discussed in the Unit 1 opening activities.</p><div class="vocab">
+   <div class="word"><b>1. travel</b><small>bepergian · I want to travel abroad.</small></div>
+   <div class="word"><b>2. university</b><small>universitas · She plans to enter university.</small></div>
+   <div class="word"><b>3. college</b><small>perguruan tinggi · He is applying to college.</small></div>
+   <div class="word"><b>4. business</b><small>bisnis/usaha · They want to start a business.</small></div>
+   <div class="word"><b>5. job</b><small>pekerjaan · I am looking for a job.</small></div>
+   <div class="word"><b>6. volunteer</b><small>relawan · She wants to volunteer.</small></div>
+   <div class="word"><b>7. course</b><small>kursus/program · The course starts soon.</small></div>
+   <div class="word"><b>8. gap year</b><small>masa jeda sebelum studi/kerja · He is taking a gap year.</small></div>
+   <div class="word"><b>9. qualification</b><small>kualifikasi · This job needs a qualification.</small></div>
+   <div class="word"><b>10. career</b><small>karier · She is thinking about her career.</small></div>
+   <div class="word"><b>11. hobby</b><small>hobi · I spend time on my hobbies.</small></div>
+   <div class="word"><b>12. training</b><small>pelatihan · The job provides training.</small></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="section" id="unit2">
+ <div class="unit-banner blue"><div><div class="eyebrow">Textbook · Unit 02</div><h2>A Hard Life 📜</h2><p>Learning about difficult lives and describing past experiences.</p></div><div class="number">02</div></div>
+ <div class="content-tabs"><button class="tab active" onclick="showTab('u2','overview',this)">Overview</button><button class="tab" onclick="showTab('u2','grammar',this)">Grammar</button><button class="tab" onclick="showTab('u2','vocab',this)">Vocabulary</button></div>
+ <div id="u2-overview" class="tab-panel">
+  <div class="grid">
+   <div class="card"><div class="icon">🕰️</div><h3>Topic & theme</h3><p>“A Hard Life” introduces stories about people who experienced difficult conditions in the past. The opening page uses historical images and introduces a reading about slavery and the lives of James Ramsay and Mary Prince.</p></div>
+   <div class="card"><div class="icon">📚</div><h3>Reading focus</h3><p>Students look at pictures, identify where people came from and what happened to them, then read and listen to an article. The activity asks learners to connect statements with James Ramsay or Mary Prince.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Reading skills</h3><p>• Identify the main idea and important details.<br>• Put past events in chronological order.<br>• Recognise people, actions, and experiences in a historical text.</p></div>
+ </div>
+ <div id="u2-grammar" class="tab-panel hidden">
+  <div class="card"><h3>Grammar focus: Narrative tenses & “used to”</h3><p>The textbook objective identifies narrative tenses (review) and “used to”. These forms help describe past events, background actions, and past habits.</p>
+   <h3>1. Past simple — completed past events</h3>
+   <div class="formula"><b>(+) S + V2</b></div><div class="formula"><b>(−) S + did not + V1</b></div><div class="formula"><b>(?) Did + S + V1?</b></div>
+   <div class="example">✓ Mary <em>lived</em> in difficult conditions.</div><div class="example">✓ They <em>did not have</em> an easy life.</div><div class="example">✓ <em>Did</em> he <em>write</em> about his experiences?</div>
+   <h3 style="margin-top:22px">2. Past continuous — an action in progress in the past</h3>
+   <div class="formula"><b>(+) S + was/were + V-ing</b></div><div class="formula"><b>(−) S + was/were + not + V-ing</b></div><div class="formula"><b>(?) Was/Were + S + V-ing?</b></div>
+   <div class="example">✓ The ship <em>was sailing</em> across the sea.</div><div class="example">✓ They <em>were not resting</em> at that time.</div><div class="example">✓ <em>Was</em> she <em>working</em> when the event happened?</div>
+   <h3 style="margin-top:22px">3. Past perfect — an earlier past action</h3>
+   <div class="formula"><b>(+) S + had + V3</b></div><div class="formula"><b>(−) S + had not + V3</b></div><div class="formula"><b>(?) Had + S + V3?</b></div>
+   <div class="example">✓ The story <em>had begun</em> long before that day.</div><div class="example">✓ He <em>had not heard</em> the news before.</div><div class="example">✓ <em>Had</em> they <em>left</em> before sunset?</div>
+   <h3 style="margin-top:22px">4. Used to — past habits or situations that are no longer true</h3>
+   <div class="formula"><b>(+) S + used to + V1</b></div><div class="formula"><b>(−) S + did not use to + V1</b></div><div class="formula"><b>(?) Did + S + use to + V1?</b></div>
+   <div class="example">✓ People <em>used to travel</em> by ship more often.</div><div class="example">✓ She <em>did not use to live</em> here.</div><div class="example">✓ <em>Did</em> he <em>use to work</em> there?</div>
+   <p><b>Common time markers:</b> yesterday, last year, in the past, long ago, while, when, before, after.</p>
+   <div class="note">Narrative tip: Past simple tells the main events; past continuous describes the background; past perfect shows an action that happened earlier than another past event. “Used to” describes a past habit or state that has changed.</div>
+  </div>
+ </div>
+ <div id="u2-vocab" class="tab-panel hidden">
+  <div class="card"><h3>Key vocabulary · History & difficult experiences</h3><p>Vocabulary connected with the historical reading theme shown on the Unit 2 opening page.</p><div class="vocab">
+   <div class="word"><b>1. slavery</b><small>perbudakan · Slavery denied people their freedom.</small></div>
+   <div class="word"><b>2. slave</b><small>orang yang diperbudak · The text tells the story of a slave.</small></div>
+   <div class="word"><b>3. abolitionist</b><small>orang yang menentang perbudakan · An abolitionist opposed slavery.</small></div>
+   <div class="word"><b>4. discrimination</b><small>diskriminasi · Discrimination is unfair treatment.</small></div>
+   <div class="word"><b>5. escape</b><small>melarikan diri · He tried to escape.</small></div>
+   <div class="word"><b>6. owner</b><small>pemilik · The story mentions slave owners.</small></div>
+   <div class="word"><b>7. ship</b><small>kapal · The ship crossed the sea.</small></div>
+   <div class="word"><b>8. journey</b><small>perjalanan · Their journey was difficult.</small></div>
+   <div class="word"><b>9. treatment</b><small>perlakuan · Everyone deserves fair treatment.</small></div>
+   <div class="word"><b>10. freedom</b><small>kebebasan · Freedom is an important human right.</small></div>
+   <div class="word"><b>11. chain</b><small>rantai · The picture shows a chain.</small></div>
+   <div class="word"><b>12. medical</b><small>medis · He provided medical help.</small></div>
+  </div></div>
+ </div>
+</section>
+
+
+<section class="section" id="skills">
+ <div class="section-head"><div><div class="eyebrow">Additional learning materials</div><h2>Listening, Reading & Vocabulary 🎧</h2></div><p>Extra topics from your study notes.</p></div>
+ <div class="grid">
+  <article class="card">
+   <div class="icon">🎧</div><h3>Listening skills</h3>
+   <p>Listening means understanding spoken English. Listen carefully to the whole conversation and pay attention to important words, the speaker's voice, and the situation.</p>
+   <h3 style="margin-top:16px">What should you identify?</h3>
+   <div class="example"><b>Specific information</b><br>Details that are clearly mentioned, such as names, places, dates, times, and reasons.</div>
+   <div class="example"><b>Implied meaning</b><br>A meaning that is not said directly but can be understood from the context.</div>
+   <div class="example"><b>Speaker's response</b><br>How a speaker answers or reacts to another person's statement or question.</div>
+   <div class="example"><b>Inferences</b><br>Conclusions you make by combining clues from the conversation with what you already know.</div>
+   <div class="example"><b>Conversation</b><br>A spoken exchange between two or more people. Notice who is speaking and what they are talking about.</div>
+  </article>
+  <article class="card">
+   <div class="icon">📖</div><h3>Reading skills</h3>
+   <p>Reading skills help you understand the message and details in a text. Read the whole passage before choosing an answer.</p>
+   <div class="example"><b>Main idea</b><br>The most important point or central message of a paragraph or text.</div>
+   <div class="example"><b>Specific information</b><br>Exact details found in the text. Scan for keywords such as names, dates, and places.</div>
+   <div class="example"><b>References</b><br>Words such as he, she, it, they, this, and those that refer to another word or idea in the text.</div>
+   <div class="example"><b>Synonym & antonym</b><br>A synonym has a similar meaning; an antonym has the opposite meaning.</div>
+   <div class="example"><b>Tone, feelings & attitude</b><br>Tone is the writer's or speaker's style; feelings are emotions; attitude is their opinion or way of thinking.</div>
+   <div class="example"><b>Conclusion</b><br>A final understanding based on information and clues in the text.</div>
+   <div class="example"><b>Opinion</b><br>A personal view or judgement, often introduced by “I think...” or “In my opinion...”.</div>
+  </article>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card">
+   <div class="icon">🗂️</div><h3>Vocabulary skills</h3>
+   <p>Vocabulary is the collection of words and phrases we understand and use.</p>
+   <div class="example"><b>Synonym</b> — a word with a similar meaning. <em>happy → glad</em></div>
+   <div class="example"><b>Antonym</b> — a word with an opposite meaning. <em>easy → difficult</em></div>
+   <div class="example"><b>Word choice</b> — choosing the most suitable word for the meaning and situation.</div>
+   <div class="example"><b>Phrases</b> — groups of words that work together, such as <em>make a decision</em> and <em>take a break</em>.</div>
+   <div class="example"><b>Context clues</b> — hints around an unfamiliar word that help you guess its meaning.</div>
+  </article>
+  <article class="card">
+   <div class="icon">💡</div><h3>Quick reading example</h3>
+   <p>“Maya was exhausted after the long journey, so she went straight to bed.”</p>
+   <div class="example"><b>Context clue:</b> “went straight to bed” helps us understand that <em>exhausted</em> means very tired.</div>
+   <div class="example"><b>Synonym:</b> exhausted = very tired.</div>
+   <div class="example"><b>Antonym:</b> exhausted ≠ energetic.</div>
+   <div class="example"><b>Inference:</b> Maya probably needed rest after travelling.</div>
+  </article>
+ </div>
+</section>
+
+<section class="section" id="grammar-review">
+ <div class="section-head"><div><div class="eyebrow">Grammar reference</div><h2>Present, Past & Future Tenses ⏳</h2></div><p>Three basic tense patterns to review.</p></div>
+ <div class="card">
+  <h3>1. Simple Present Tense</h3>
+  <p><b>Use:</b> habits, routines, facts, and general truths.</p>
+  <div class="formula"><b>(+) S + V1(s/es) + O</b></div>
+  <div class="formula"><b>(−) S + do/does + not + V1 + O</b></div>
+  <div class="formula"><b>(?) Do/Does + S + V1 + O?</b></div>
+  <div class="example">✓ She <em>studies</em> English every day.</div><div class="example">✓ They <em>do not play</em> football on Monday.</div><div class="example">✓ <em>Does</em> he <em>read</em> a book every night?</div>
+  <p><b>Time markers:</b> always, usually, often, sometimes, every day, every week.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3>2. Simple Past Tense</h3>
+  <p><b>Use:</b> actions or events that started and finished in the past.</p>
+  <div class="formula"><b>(+) S + V2 + O</b></div>
+  <div class="formula"><b>(−) S + did not + V1 + O</b></div>
+  <div class="formula"><b>(?) Did + S + V1 + O?</b></div>
+  <div class="example">✓ We <em>visited</em> the museum yesterday.</div><div class="example">✓ She <em>did not go</em> to school last Monday.</div><div class="example">✓ <em>Did</em> they <em>finish</em> the assignment?</div>
+  <p><b>Time markers:</b> yesterday, last night, last week, two days ago, in 2020.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3>3. Simple Future Tense</h3>
+  <p><b>Use:</b> predictions, promises, offers, and decisions about the future.</p>
+  <div class="formula"><b>(+) S + will + V1 + O</b></div>
+  <div class="formula"><b>(−) S + will not (won't) + V1 + O</b></div>
+  <div class="formula"><b>(?) Will + S + V1 + O?</b></div>
+  <div class="example">✓ I <em>will study</em> tonight.</div><div class="example">✓ He <em>will not forget</em> your advice.</div><div class="example">✓ <em>Will</em> you <em>join</em> the English club?</div>
+  <p><b>Time markers:</b> tomorrow, next week, next month, soon, later, in the future.</p>
+  <div class="note">Remember: after do, does, did, and will, use the base verb (V1). For example: “Did she go?” not “Did she went?”</div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="section-head"><div><div class="eyebrow">Check your understanding</div><h2>Mini learning quiz ✨</h2></div><p>10 questions · 5 from each unit</p></div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Your progress</b><span id="progressText" class="muted">0 / 10 answered</span></div><div class="progress"><span id="progressBar"></span></div>
+  <form id="quizForm">
+   <div class="eyebrow">UNIT 1 · BIG DECISIONS</div>
+   <div class="quiz-question" data-answer="b" data-explain="Present continuous is commonly used for a planned personal arrangement."><p>1. I _____ my university adviser tomorrow.</p><div class="options"><label><input type="radio" name="q1" value="a"> meet</label><label><input type="radio" name="q1" value="b"> am meeting</label><label><input type="radio" name="q1" value="c"> met</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="a" data-explain="A course timetable is a fixed schedule, so use the simple present."><p>2. The English course _____ at 9 a.m. on Monday.</p><div class="options"><label><input type="radio" name="q2" value="a"> starts</label><label><input type="radio" name="q2" value="b"> is starting yesterday</label><label><input type="radio" name="q2" value="c"> start</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="c" data-explain="A gap year is a break between finishing school and starting further study or work."><p>3. What does “gap year” mean?</p><div class="options"><label><input type="radio" name="q3" value="a"> A school examination</label><label><input type="radio" name="q3" value="b"> A job interview</label><label><input type="radio" name="q3" value="c"> A break before further study or work</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="b" data-explain="Use does not + base verb with he, she, or it."><p>4. She _____ want to start a business next year.</p><div class="options"><label><input type="radio" name="q4" value="a"> do not</label><label><input type="radio" name="q4" value="b"> does not</label><label><input type="radio" name="q4" value="c"> is not</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="a" data-explain="“Qualification” means a skill, experience, or certificate needed for a job or activity."><p>5. A qualification is something that shows your _____ for a job.</p><div class="options"><label><input type="radio" name="q5" value="a"> ability or preparation</label><label><input type="radio" name="q5" value="b"> holiday plan</label><label><input type="radio" name="q5" value="c"> travel ticket</label></div><div class="feedback"></div></div>
+   <div class="eyebrow" style="margin-top:22px">UNIT 2 · A HARD LIFE</div>
+   <div class="quiz-question" data-answer="c" data-explain="Past simple uses V2 in affirmative sentences."><p>6. Mary _____ in the past.</p><div class="options"><label><input type="radio" name="q6" value="a"> live</label><label><input type="radio" name="q6" value="b"> living</label><label><input type="radio" name="q6" value="c"> lived</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="a" data-explain="Past continuous = was/were + verb-ing."><p>7. The ship _____ across the sea when the storm began.</p><div class="options"><label><input type="radio" name="q7" value="a"> was sailing</label><label><input type="radio" name="q7" value="b"> had sail</label><label><input type="radio" name="q7" value="c"> sails</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="b" data-explain="Past perfect = had + past participle (V3)."><p>8. They _____ before the next event happened.</p><div class="options"><label><input type="radio" name="q8" value="a"> have leave</label><label><input type="radio" name="q8" value="b"> had left</label><label><input type="radio" name="q8" value="c"> are leaving</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="c" data-explain="The main idea is the central message of a text."><p>9. Which reading skill helps you identify the central message of a text?</p><div class="options"><label><input type="radio" name="q9" value="a"> Main idea</label><label><input type="radio" name="q9" value="b"> Word choice</label><label><input type="radio" name="q9" value="c"> Speaker's response</label></div><div class="feedback"></div></div>
+   <div class="quiz-question" data-answer="a" data-explain="Context clues are hints in nearby words or sentences that help readers understand an unfamiliar word."><p>10. What are context clues?</p><div class="options"><label><input type="radio" name="q10" value="a"> Hints around a word that help explain its meaning</label><label><input type="radio" name="q10" value="b"> The title of a story</label><label><input type="radio" name="q10" value="c"> A list of grammar formulas</label></div><div class="feedback"></div></div>
+   <div class="actions"><button type="button" class="btn" onclick="checkQuiz()">Check my answers</button><button type="reset" class="btn secondary" onclick="resetQuiz()">Try again ↻</button></div>
+  </form>
+  <div id="result" class="note hidden" aria-live="polite"></div>
+ </div>
+</section>
+</main>
+<footer>Made for learning · English Wajib · Units 1 & 2<br>Keep learning, keep growing 🌷</footer>
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.target)));
+function showTab(unit,name,btn){document.querySelectorAll('#'+unit+' .tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(unit+'-'+name).classList.remove('hidden');document.querySelectorAll('#'+unit+' .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active')}
+const form=document.getElementById('quizForm');
+form.addEventListener('change',()=>{let n=0;for(let i=1;i<=10;i++)if(form.querySelector('input[name=q'+i+']:checked'))n++;document.getElementById('progressText').textContent=n+' / 10 answered';document.getElementById('progressBar').style.width=(n*10)+'%'});
+function checkQuiz(){let score=0,answered=0;document.querySelectorAll('.quiz-question').forEach((q,i)=>{let chosen=q.querySelector('input:checked'),fb=q.querySelector('.feedback');fb.className='feedback';if(chosen){answered++;if(chosen.value===q.dataset.answer){score++;fb.textContent='✓ Correct! '+q.dataset.explain;fb.classList.add('correct')}else{fb.textContent='✗ Not quite. '+q.dataset.explain;fb.classList.add('wrong')}}else{fb.textContent='Please choose an answer. (Answer: '+q.dataset.answer.toUpperCase()+')';fb.classList.add('wrong')}});let r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML='<b>Your score: '+score+'/10</b><br>'+ (score>=8?'Excellent work! Keep it up 🌟':score>=5?'Good effort! Review the explanations and try again.':'Keep practising! Read the grammar notes and try again.')+'<br>You answered '+answered+' of 10 questions.';r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function resetQuiz(){setTimeout(()=>{document.querySelectorAll('.feedback').forEach(f=>{f.textContent='';f.className='feedback'});document.getElementById('result').classList.add('hidden');document.getElementById('progressText').textContent='0 / 10 answered';document.getElementById('progressBar').style.width='0%'},0)}
+</script>
+</body>
+</html>
